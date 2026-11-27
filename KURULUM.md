@@ -2,6 +2,7 @@
 
 ## Dosya yapısı
 ```
+(web/ klasörü)
 index.html          Sayfa iskeleti
 config.js           Supabase bağlantı bilgileri (siz dolduracaksınız)
 schema.sql          Veritabanı kurulumu (tek seferde, tekrar çalıştırılabilir)
@@ -18,7 +19,9 @@ js/disa-aktar.js    Maaş dökümü PDF, muhasebeci paketi Excel
 js/ayarlar.js       Hesap, kullanıcılar, şifre
 js/yedek.js         Laptopa otomatik yedekleme ve geri yükleme
 js/uygulama.js      Menü ve başlatma
-lib/                PDF ve Excel kütüphaneleri (sadece kullanılınca yüklenir)
+lib/                Supabase, PDF ve Excel kütüphaneleri
+
+masaustu/           Windows programı (Electron) – otomatik güncellemeli
 ```
 
 ## 1. Önce demo olarak deneyin
@@ -45,12 +48,15 @@ Klasörü bir sunucuya yükleyin ya da bilgisayarda `python -m http.server` ile 
 - Aynı ad soyadla ikinci kullanıcı açılamaz (ör. "Ayşe Yılmaz 2" yazılır).
 - Müdür hesabını gerçek e-postayla açın; müdür kendi şifresini her zaman sıfırlayabilsin.
 
-## 3. Yayınlama
-Klasörü Cloudflare Pages, Netlify ya da GitHub Pages'e yükleyin (ücretsiz).
-Programda değişiklik yaptıktan sonra `sw.js` içindeki `SURUM` numarasını artırın; telefonlar yeni sürümü alır.
+## 3. Yayınlama ve güncelleme (GitHub, otomatik)
+- Kod GitHub'daki **serhat3649/nilues** deposundadır. `main` dalına her gönderimde:
+  - `web/` → **GitHub Pages** (telefon/tablet adresi: `https://serhat3649.github.io/nilues/`)
+  - Windows programı derlenir → **Releases** (`Nilues-Kurulum-1.0.<no>.exe`)
+- İlk seferde bir kez: depoda **Settings > Pages > Source: GitHub Actions** seçilir.
+- Laptoptaki program açılışta yeni sürümü kendisi indirir, "Şimdi yeniden başlat" diye sorar.
 
 ## 4. Cihazlara kurma
-- **Laptop (Windows):** `Nilues-Kurulum-x.x.x.exe` çalıştırılır → masaüstüne **Nilues** simgesi gelir. Tarayıcı gerekmez.
+- **Laptop (Windows):** GitHub > Releases'teki en son `Nilues-Kurulum-….exe` indirilip çalıştırılır → masaüstüne **Nilues** simgesi gelir. Tarayıcı gerekmez.
   - İlk açılışta ⚙️ Ayarlar > 🔌 **Bağlantı ayarları**'na Supabase adresi ve anahtarı yapıştırılır (giriş ekranında da bağlantı vardır).
   - Yedekler kendiliğinden **Belgeler\Nilues Yedek** klasörüne alınır; izin sorulmaz.
   - Windows ilk çalıştırmada "Windows bilgisayarınızı korudu" diyebilir: **Ek bilgi > Yine de çalıştır**.

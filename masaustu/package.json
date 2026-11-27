@@ -1,0 +1,43 @@
+{
+  "name": "nilues",
+  "productName": "Nilues",
+  "version": "1.0.0",
+  "description": "Nilues Coffee yönetim programı",
+  "author": "Nilues Coffee",
+  "repository": "https://github.com/serhat3649/nilues",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "derle": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.nilues.yonetim",
+    "productName": "Nilues",
+    "copyright": "Nilues Coffee",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "uygulama/**/*", "package.json"],
+    "electronLanguages": ["tr", "en-US"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nilues",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerSidebar": "build/kurulum-yan.bmp",
+      "uninstallerSidebar": "build/kurulum-yan.bmp",
+      "artifactName": "Nilues-Kurulum-${version}.${ext}"
+    },
+    "publish": [{ "provider": "github", "owner": "serhat3649", "repo": "nilues", "releaseType": "release" }]
+  }
+}
